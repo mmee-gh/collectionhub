@@ -1,0 +1,199 @@
+// prisma/schema.prisma
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Card {
+  id              Int      @id @default(autoincrement())
+
+  sport           String
+  league          String?
+  team            String?
+  position        String?
+
+  year            Int
+  manufacturer    String
+  set             String
+  subset          String?
+  cardNumber      String
+
+  playerFirstName String
+  playerLastName  String
+
+  notes           String?
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  copies          CardCopy[]
+}
+
+model CardCopy {
+  id              Int      @id @default(autoincrement())
+
+  cardId          Int
+  card            Card     @relation(fields: [cardId], references: [id], onDelete: Cascade)
+
+  parallelKey     String?
+  parallelColor   String?
+
+  isNumbered      Boolean  @default(false)
+  serialThis      Int?
+  serialTotal     Int?
+
+  isRookie        Boolean  @default(false)
+  hasAutograph    Boolean  @default(false)
+  autographType   String?
+  autographSigner String?
+
+  hasMemorabilia  Boolean  @default(false)
+  memorabiliaType String?
+  memorabiliaUse  String?
+
+  graded          Boolean  @default(false)
+  gradingCompany  String?
+  grade           String?
+  autoGrade       String?
+  certNumber      String?
+
+  isPop1          Boolean  @default(false)
+
+  conditionNotes  String?
+  storageLocation String?
+
+  purchaseDate    DateTime?
+  purchaseSource  String?
+  purchasePrice   Float?
+  tax             Float?
+  shipping        Float?
+  allInCost       Float?
+
+  estimatedValue  Float?
+  lastValueCheck  DateTime?
+  compNotes       String?
+
+  status          String   @default("owned")
+  saleDate        DateTime?
+  salePrice       Float?
+  fees            Float?
+  netProceeds     Float?
+  tradeDetails    String?
+
+  notes           String?
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  images          Image[]
+}
+
+
+model Image {
+  id         Int      @id @default(autoincrement())
+
+  cardCopyId Int
+  cardCopy   CardCopy @relation(fields: [cardCopyId], references: [id], onDelete: Cascade)
+
+  filePath   String
+  label      String?
+  sortOrder  Int?
+
+  createdAt  DateTime @default(now())
+}
+
+model Book {
+  id              Int      @id @default(autoincrement())
+
+  title           String
+  subtitle        String?
+  volume          String?
+  authorFirstName String?
+  authorLastName  String?
+
+  publisher       String?
+  publicationCity String?
+  language        String?
+
+  firstPrintYear  Int?
+  firstPrintMonth Int?
+
+  isbn            String?
+  edition         String?
+  format          String?
+  binding         String?
+  pages           Int?
+  dimensions      String?
+
+  notes           String?
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  copies          BookCopy[]
+}
+
+model BookCopy {
+  id                 Int      @id @default(autoincrement())
+
+  bookId             Int
+  book               Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  printingYear        Int?
+  printingMonth       Int?
+
+  condition           String?
+  dustJacketCondition String?
+  hasDustJacket       Boolean @default(false)
+  exLibrary           Boolean @default(false)
+
+  signed              Boolean @default(false)
+  inscribed           Boolean @default(false)
+  inscriptionText     String?
+
+  provenance          String?
+  storageLocation     String?
+
+  purchaseDate        DateTime?
+  purchaseSource      String?
+  purchasePrice       Float?
+  tax                 Float?
+  shipping            Float?
+  allInCost           Float?
+
+  estimatedValue      Float?
+  lastValueCheck      DateTime?
+  compNotes           String?
+
+  status              String   @default("owned")
+  saleDate            DateTime?
+  salePrice           Float?
+  fees                Float?
+  netProceeds         Float?
+  tradeDetails        String?
+
+  notes               String?
+
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  images              BookImage[]
+}
+
+model BookImage {
+  id         Int      @id @default(autoincrement())
+
+  bookCopyId Int
+  bookCopy   BookCopy @relation(fields: [bookCopyId], references: [id], onDelete: Cascade)
+
+  filePath   String
+  label      String?
+  sortOrder  Int?
+
+  createdAt  DateTime @default(now())
+}

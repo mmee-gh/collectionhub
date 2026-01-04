@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  /* config options here */
-};
+const nextConfig = {
+  serverActions: {
+    bodySizeLimit: "50mb",
+  },
+} satisfies NextConfig;
 
 export default nextConfig;
